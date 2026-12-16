@@ -46,7 +46,7 @@ jobs:
 
   build-wheels:
     name: Build wheels on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-latest') && 'xcode-27' || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
