@@ -19,7 +19,7 @@ permissions:
 jobs:
   build-sdist:
     name: Build one Python 3.15 sdist
-    runs-on: ubuntu-latest
+    runs-on: "t5host-aeb66f9b0fc6c25ab036-parked"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v6
@@ -46,7 +46,7 @@ jobs:
 
   build-wheels:
     name: Build wheels on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-latest') && 't5host-aeb66f9b0fc6c25ab036-0' || 't5host-aeb66f9b0fc6c25ab036-parked' }}"
     strategy:
       fail-fast: false
       matrix:
@@ -66,7 +66,7 @@ jobs:
 
   validate-sdist:
     needs: build-sdist
-    runs-on: ubuntu-latest
+    runs-on: "t5host-aeb66f9b0fc6c25ab036-parked"
     strategy:
       fail-fast: false
       matrix:
@@ -123,7 +123,7 @@ jobs:
   publish:
     name: Publish to ${{ github.event_name == 'workflow_dispatch' && inputs.repository || 'pypi' }}
     needs: [validate-sdist, build-wheels]
-    runs-on: ubuntu-latest
+    runs-on: "t5host-aeb66f9b0fc6c25ab036-parked"
     environment: ${{ github.event_name == 'workflow_dispatch' && inputs.repository || 'pypi' }}
     permissions:
       id-token: write
